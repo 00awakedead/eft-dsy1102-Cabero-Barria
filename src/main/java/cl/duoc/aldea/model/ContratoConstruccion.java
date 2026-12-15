@@ -17,6 +17,10 @@ public class ContratoConstruccion extends Contrato {
         super(id, codigo, descripcion, unidades, recompensaBase, completado);
     }
 
+    public ContratoConstruccion(String codigo, String descripcion, int unidades, int recompensaBase) {
+        super(codigo, descripcion, unidades, recompensaBase);
+    }
+
     // ⛏ MISIÓN 2 · Constructor sobrecargado para contratos NUEVOS:
     //   (String codigo, String descripcion, int unidades, int recompensaBase)
 
@@ -29,6 +33,10 @@ public class ContratoConstruccion extends Contrato {
     //   si son 1000 bloques o más, suma además 10 esmeraldas de "gran obra" (condicional).
     @Override
     public int calcularRecompensa() {
-        return 0; // PROVISIONAL: reemplaza por la regla de Construcción.
+        int recompensa = getRecompensaBase() + (getUnidades() / 100) * 3;
+        if (getUnidades() >= 1000) {
+            recompensa = recompensa + 10;
+        }
+        return recompensa;
     }
 }
