@@ -51,7 +51,7 @@ public class ContratoRepository {
     public void completar(Contrato contrato) {
         contrato.marcarCompletado();      // ← el método del modelo que lo marca como terminado (Misión 2)
         try {
-            dao.completar(contrato.getId()); // ← el identificador del contrato (usa su getter)
+            dao.completar(contrato.getId()); // ← el identificador del contrato (usa su getterLKÑKÑ)
         } finally {
             cargar();                      // ← el método de ESTA clase que recarga la lista desde MySQL
         }
